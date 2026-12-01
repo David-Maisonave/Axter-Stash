@@ -860,6 +860,20 @@ class StashPluginHelper(StashInterface):
             scan_metadata_input.update(scan_config)
         result = self.call_GQL(query, {"input": scan_metadata_input})
         return result["metadataScan"]
+    
+    def metadata_generate(self, flags={}):
+        query = "mutation MetadataGenerate($input:GenerateMetadataInput!) { metadataGenerate(input: $input) }"
+        if flags:
+            generate_metadata_input = flags
+        elif generate_config := self.get_configuration_defaults("generate { ...GenerateMetadataOptions }").get("generate"):
+            generate_metadata_input = generate_config
+        else:
+            # Stash returns null for the default generate options until they're saved once in the UI (Settings->Tasks->Generate),
+            # and the mutation rejects a null input. Fall back to the same default options the Stash UI uses.
+            generate_metadata_input = {"covers": True, "sprites": True, "phashes": True, "previews": True, "markers": True}
+            self.Warn(f"Stash has no default generate options configured. Using {generate_metadata_input}")
+        result = self.call_GQL(query, {"input": generate_metadata_input})
+        return result["metadataGenerate"]
         
     def get_all_scenes(self):
         query_all_scenes = """
