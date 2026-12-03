@@ -212,17 +212,21 @@ matchPhaseDistanceText      = "Exact Match"
 logTraceForAdvanceMenuOpt   = False
 if (stash.PLUGIN_TASK_NAME == "tag_duplicates_task" or stash.PLUGIN_TASK_NAME == "create_duplicate_report_task") and 'Target' in stash.JSON_INPUT['args']:
     stash.enableProgressBar(False)
-    if stash.JSON_INPUT['args']['Target'].startswith("0"):
+    targetArg = stash.JSON_INPUT['args']['Target']
+    if not isinstance(targetArg, str):
+        # The Stash UI button (DupFileManager.js) sends the number 0, which means no report options, so the plugin settings are used.
+        targetArg = ""
+    if targetArg.startswith("0"):
         matchDupDistance = 0
-    elif stash.JSON_INPUT['args']['Target'].startswith("1"):
+    elif targetArg.startswith("1"):
         matchDupDistance = 1
-    elif stash.JSON_INPUT['args']['Target'].startswith("2"):
+    elif targetArg.startswith("2"):
         matchDupDistance = 2
-    elif stash.JSON_INPUT['args']['Target'].startswith("3"):
+    elif targetArg.startswith("3"):
         matchDupDistance = 3
     
     stash.Trace(f"Target = {stash.JSON_INPUT['args']['Target']}")
-    targets = stash.JSON_INPUT['args']['Target'].split(":")
+    targets = targetArg.split(":")
     if len(targets) > 1:
         significantTimeDiff = float(targets[1])
         excludeFromReportIfSignificantTimeDiff = True
@@ -755,7 +759,7 @@ def addPanelToHtmlReport(fileHtmlReport, panelJson):
         fileHtmlReport.write(f"<nav class=\"navbar navbar-expand-lg bg-body-tertiary\"  style=\"width:{panelJson['panel_width']}px\"><ul class=\"navbar-nav me-auto mb-2 mb-lg-0\">") # <div class="container-fluid">
     elif htmlJQueryUI == "primeui":
         fileHtmlReport.write(f"<p-menubar class=\"{panelJson['panel_class_id']}\" style=\"width:{panelJson['panel_width']}px\">")
-    else htmlJQueryUI == "easyui":
+    else:
         fileHtmlReport.write(f"<div class=\"easyui-panel {panelJson['panel_class_id']}\" style=\"width:{panelJson['panel_width']}px\">")
     
     for drpDwnMenu in panelJson["drpDwnMenus"]:
@@ -764,14 +768,14 @@ def addPanelToHtmlReport(fileHtmlReport, panelJson):
             fileHtmlReport.write(f"<div class=\"dropdown\"><button class=\"btn btn-secondary dropdown-toggle icon-link\" type=\"button\" data-bs-toggle=\"dropdown\" aria-expanded=\"false\"><svg class=\"bi\" aria-hidden=\"true\"><use xlink:href=\"#{bootstrapIcons[drpDwnMenu['icon']]}\"></use></svg>{drpDwnMenu['name']}</button>")
         elif htmlJQueryUI == "primeui":
             fileHtmlReport.write(f"<p-submenu value=\"{drpDwnMenu['name']}\" icon=\"{primeuiIcons[drpDwnMenu['icon']]}\">")
-        else htmlJQueryUI == "easyui":
+        else:
             fileHtmlReport.write(f"<a class=\"easyui-menubutton\" data-options=\"menu:'#{panelJson['main_id']}_mm{menuIndex}', iconCls:'{drpDwnMenu['icon']}'\">{drpDwnMenu['name']}</a>")
     
     if htmlJQueryUI == "bootstrap":
         fileHtmlReport.write("</ul></nav>")
     elif htmlJQueryUI == "primeui":
         fileHtmlReport.write("</p-menubar>")
-    else htmlJQueryUI == "easyui":
+    else:
         fileHtmlReport.write("</div>")
     return
 
@@ -901,7 +905,7 @@ def writeRowToHtmlReport(fileHtmlReport, DupFile, DupFileToKeep, itemIndex, tagD
         panelJson["drpDwnMenus"] = drpDwnMenus
     if len(DupFile['tags']) > 0:
         QtyIconsOnToolBar += 1
-        drpDwnMenu = {"name" : "", "icon" : "icon-blue-tag", "tip" : "List of tags for this scene"}
+        drpDwnMenu = {"name" : "", "icon" : "icon-blue-tag", "tip" : "List of tags for this scene", "MenuItems" : []}
         menuitem =  f"<a class=\"easyui-menubutton\" title=\"List of tags for this scene\" data-options=\"menu:'#{DupFile['id']}_mm4',iconCls:'icon-blue-tag'\"></a>"
         if DupToKeepMissingTag:
             menuitem = menuitem.replace("icon-blue-tag", "icon-yellow-tag")
@@ -916,7 +920,7 @@ def writeRowToHtmlReport(fileHtmlReport, DupFile, DupFileToKeep, itemIndex, tagD
         panelJson["drpDwnMenus"] += [drpDwnMenu]
     if len(DupFile['performers']) > 0:
         QtyIconsOnToolBar += 1
-        drpDwnMenu = {"name" : "", "icon" : "icon-headshot", "tip" : "List of actors for this scene"}
+        drpDwnMenu = {"name" : "", "icon" : "icon-headshot", "tip" : "List of actors for this scene", "MenuItems" : []}
         menuitem = f"<a class=\"easyui-menubutton\" title=\"List of actors for this scene\" data-options=\"menu:'#{DupFile['id']}_mm5',iconCls:'icon-headshot'\"></a>"
         if DupToKeepMissingPerformer:
             menuitem = menuitem.replace("icon-headshot", "icon-yellow-headshot")
@@ -930,7 +934,7 @@ def writeRowToHtmlReport(fileHtmlReport, DupFile, DupFileToKeep, itemIndex, tagD
         panelJson["drpDwnMenus"] += [drpDwnMenu]
     if len(DupFile['galleries']) > 0:
         QtyIconsOnToolBar += 1
-        drpDwnMenu = {"name" : "", "icon" : "icon-galleries", "tip" : "List of galleries for this scene"}
+        drpDwnMenu = {"name" : "", "icon" : "icon-galleries", "tip" : "List of galleries for this scene", "MenuItems" : []}
         menuitem = f"<a class=\"easyui-menubutton\" title=\"List of galleries for this scene\" data-options=\"menu:'#{DupFile['id']}_mm6',iconCls:'icon-galleries'\"></a>"
         if DupToKeepMissingGallery:
             menuitem = menuitem.replace("icon-galleries", "icon-yellow-galleries")
@@ -945,7 +949,7 @@ def writeRowToHtmlReport(fileHtmlReport, DupFile, DupFileToKeep, itemIndex, tagD
         panelJson["drpDwnMenus"] += [drpDwnMenu]
     if len(DupFile['groups']) > 0:
         QtyIconsOnToolBar += 1
-        drpDwnMenu = {"name" : "", "icon" : "icon-group", "tip" : "List of groups for this scene"}
+        drpDwnMenu = {"name" : "", "icon" : "icon-group", "tip" : "List of groups for this scene", "MenuItems" : []}
         menuitem = f"<a class=\"easyui-menubutton\" title=\"List of groups for this scene\" data-options=\"menu:'#{DupFile['id']}_mm7',iconCls:'icon-group'\"></a>"
         if DupToKeepMissingGroup:
             menuitem = menuitem.replace("icon-group", "icon-yellow-group")
