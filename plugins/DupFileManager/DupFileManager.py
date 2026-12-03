@@ -755,7 +755,7 @@ def addPanelToHtmlReport(fileHtmlReport, panelJson):
         fileHtmlReport.write(f"<nav class=\"navbar navbar-expand-lg bg-body-tertiary\"  style=\"width:{panelJson['panel_width']}px\"><ul class=\"navbar-nav me-auto mb-2 mb-lg-0\">") # <div class="container-fluid">
     elif htmlJQueryUI == "primeui":
         fileHtmlReport.write(f"<p-menubar class=\"{panelJson['panel_class_id']}\" style=\"width:{panelJson['panel_width']}px\">")
-    else htmlJQueryUI == "easyui":
+    else:
         fileHtmlReport.write(f"<div class=\"easyui-panel {panelJson['panel_class_id']}\" style=\"width:{panelJson['panel_width']}px\">")
     
     for drpDwnMenu in panelJson["drpDwnMenus"]:
@@ -764,14 +764,14 @@ def addPanelToHtmlReport(fileHtmlReport, panelJson):
             fileHtmlReport.write(f"<div class=\"dropdown\"><button class=\"btn btn-secondary dropdown-toggle icon-link\" type=\"button\" data-bs-toggle=\"dropdown\" aria-expanded=\"false\"><svg class=\"bi\" aria-hidden=\"true\"><use xlink:href=\"#{bootstrapIcons[drpDwnMenu['icon']]}\"></use></svg>{drpDwnMenu['name']}</button>")
         elif htmlJQueryUI == "primeui":
             fileHtmlReport.write(f"<p-submenu value=\"{drpDwnMenu['name']}\" icon=\"{primeuiIcons[drpDwnMenu['icon']]}\">")
-        else htmlJQueryUI == "easyui":
+        else:
             fileHtmlReport.write(f"<a class=\"easyui-menubutton\" data-options=\"menu:'#{panelJson['main_id']}_mm{menuIndex}', iconCls:'{drpDwnMenu['icon']}'\">{drpDwnMenu['name']}</a>")
     
     if htmlJQueryUI == "bootstrap":
         fileHtmlReport.write("</ul></nav>")
     elif htmlJQueryUI == "primeui":
         fileHtmlReport.write("</p-menubar>")
-    else htmlJQueryUI == "easyui":
+    else:
         fileHtmlReport.write("</div>")
     return
 
