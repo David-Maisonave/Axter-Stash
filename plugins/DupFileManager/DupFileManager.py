@@ -905,7 +905,7 @@ def writeRowToHtmlReport(fileHtmlReport, DupFile, DupFileToKeep, itemIndex, tagD
         panelJson["drpDwnMenus"] = drpDwnMenus
     if len(DupFile['tags']) > 0:
         QtyIconsOnToolBar += 1
-        drpDwnMenu = {"name" : "", "icon" : "icon-blue-tag", "tip" : "List of tags for this scene"}
+        drpDwnMenu = {"name" : "", "icon" : "icon-blue-tag", "tip" : "List of tags for this scene", "MenuItems" : []}
         menuitem =  f"<a class=\"easyui-menubutton\" title=\"List of tags for this scene\" data-options=\"menu:'#{DupFile['id']}_mm4',iconCls:'icon-blue-tag'\"></a>"
         if DupToKeepMissingTag:
             menuitem = menuitem.replace("icon-blue-tag", "icon-yellow-tag")
@@ -920,7 +920,7 @@ def writeRowToHtmlReport(fileHtmlReport, DupFile, DupFileToKeep, itemIndex, tagD
         panelJson["drpDwnMenus"] += [drpDwnMenu]
     if len(DupFile['performers']) > 0:
         QtyIconsOnToolBar += 1
-        drpDwnMenu = {"name" : "", "icon" : "icon-headshot", "tip" : "List of actors for this scene"}
+        drpDwnMenu = {"name" : "", "icon" : "icon-headshot", "tip" : "List of actors for this scene", "MenuItems" : []}
         menuitem = f"<a class=\"easyui-menubutton\" title=\"List of actors for this scene\" data-options=\"menu:'#{DupFile['id']}_mm5',iconCls:'icon-headshot'\"></a>"
         if DupToKeepMissingPerformer:
             menuitem = menuitem.replace("icon-headshot", "icon-yellow-headshot")
@@ -934,7 +934,7 @@ def writeRowToHtmlReport(fileHtmlReport, DupFile, DupFileToKeep, itemIndex, tagD
         panelJson["drpDwnMenus"] += [drpDwnMenu]
     if len(DupFile['galleries']) > 0:
         QtyIconsOnToolBar += 1
-        drpDwnMenu = {"name" : "", "icon" : "icon-galleries", "tip" : "List of galleries for this scene"}
+        drpDwnMenu = {"name" : "", "icon" : "icon-galleries", "tip" : "List of galleries for this scene", "MenuItems" : []}
         menuitem = f"<a class=\"easyui-menubutton\" title=\"List of galleries for this scene\" data-options=\"menu:'#{DupFile['id']}_mm6',iconCls:'icon-galleries'\"></a>"
         if DupToKeepMissingGallery:
             menuitem = menuitem.replace("icon-galleries", "icon-yellow-galleries")
@@ -949,7 +949,7 @@ def writeRowToHtmlReport(fileHtmlReport, DupFile, DupFileToKeep, itemIndex, tagD
         panelJson["drpDwnMenus"] += [drpDwnMenu]
     if len(DupFile['groups']) > 0:
         QtyIconsOnToolBar += 1
-        drpDwnMenu = {"name" : "", "icon" : "icon-group", "tip" : "List of groups for this scene"}
+        drpDwnMenu = {"name" : "", "icon" : "icon-group", "tip" : "List of groups for this scene", "MenuItems" : []}
         menuitem = f"<a class=\"easyui-menubutton\" title=\"List of groups for this scene\" data-options=\"menu:'#{DupFile['id']}_mm7',iconCls:'icon-group'\"></a>"
         if DupToKeepMissingGroup:
             menuitem = menuitem.replace("icon-group", "icon-yellow-group")
