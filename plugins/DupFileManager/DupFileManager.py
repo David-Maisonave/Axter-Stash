@@ -212,17 +212,21 @@ matchPhaseDistanceText      = "Exact Match"
 logTraceForAdvanceMenuOpt   = False
 if (stash.PLUGIN_TASK_NAME == "tag_duplicates_task" or stash.PLUGIN_TASK_NAME == "create_duplicate_report_task") and 'Target' in stash.JSON_INPUT['args']:
     stash.enableProgressBar(False)
-    if stash.JSON_INPUT['args']['Target'].startswith("0"):
+    targetArg = stash.JSON_INPUT['args']['Target']
+    if not isinstance(targetArg, str):
+        # The Stash UI button (DupFileManager.js) sends the number 0, which means no report options, so the plugin settings are used.
+        targetArg = ""
+    if targetArg.startswith("0"):
         matchDupDistance = 0
-    elif stash.JSON_INPUT['args']['Target'].startswith("1"):
+    elif targetArg.startswith("1"):
         matchDupDistance = 1
-    elif stash.JSON_INPUT['args']['Target'].startswith("2"):
+    elif targetArg.startswith("2"):
         matchDupDistance = 2
-    elif stash.JSON_INPUT['args']['Target'].startswith("3"):
+    elif targetArg.startswith("3"):
         matchDupDistance = 3
     
     stash.Trace(f"Target = {stash.JSON_INPUT['args']['Target']}")
-    targets = stash.JSON_INPUT['args']['Target'].split(":")
+    targets = targetArg.split(":")
     if len(targets) > 1:
         significantTimeDiff = float(targets[1])
         excludeFromReportIfSignificantTimeDiff = True
